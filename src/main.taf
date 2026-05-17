@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/freebayes:1.3.10-r1>
+freebayes ::*ARGV*::
