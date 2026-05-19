@@ -9,6 +9,11 @@ builds the official `v1.3.10` source release in a Debian 12 container image and
 exposes the upstream `freebayes` executable through the versioned
 `taf-freebayes` command.
 
+Release `1.3.10-r2` is a help-only TAFFISH update. It keeps the upstream
+software, Dockerfile, runtime dependencies, smoke tests, and command behavior
+unchanged from `1.3.10-r1`, and refreshes the terminal
+`taf-freebayes --help` text.
+
 ## Installation
 
 Install from the public TAFFISH Hub index:
@@ -21,7 +26,7 @@ taf install freebayes
 Install the exact release:
 
 ```sh
-taf install freebayes 1.3.10-r1
+taf install freebayes 1.3.10-r2
 ```
 
 For local testing before the app is published to the public index:
@@ -146,9 +151,9 @@ taf-freebayes freebayes --help
 ```text
 name: freebayes
 command: taf-freebayes
-version: 1.3.10-r1
+version: 1.3.10-r2
 kind: tool
-image: ghcr.io/taffish/freebayes:1.3.10-r1
+image: ghcr.io/taffish/freebayes:1.3.10-r2
 ```
 
 ## Container
