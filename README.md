@@ -1,39 +1,33 @@
-# taf-freebayes
+# freebayes
 
-TAFFISH wrapper for [freebayes](https://github.com/freebayes/freebayes), a
-haplotype-based Bayesian variant caller for SNPs, indels, MNPs, and complex
-small variants from BAM or CRAM alignments.
+freebayes identifies SNPs, indels and other small variants in BAM or CRAM alignments and reports them in VCF format.
 
-This repository packages upstream freebayes 1.3.10 as a TAFFISH tool app. It
-builds the official `v1.3.10` source release in a Debian 12 container image and
-exposes the upstream `freebayes` executable through the versioned
-`taf-freebayes` command.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-Release `1.3.10-r2` is a help-only TAFFISH update. It keeps the upstream
-software, Dockerfile, runtime dependencies, smoke tests, and command behavior
-unchanged from `1.3.10-r1`, and refreshes the terminal
-`taf-freebayes --help` text.
+**TAFFISH Tool** · `freebayes` · `1.3.10-r2` · [Upstream](https://github.com/freebayes/freebayes) · [TAFFISH Hub](https://taffish.github.io/en/apps/freebayes/1.3.10-r2/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install freebayes
-```
-
-Install the exact release:
-
-```sh
 taf install freebayes 1.3.10-r2
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Provide `ref.fa` and the matching sorted, indexed `sample.bam`. Use a fresh `calls.vcf` path because the shell truncates it before the command runs.
 
 ```sh
-taf install --from .
+taf-freebayes-v1.3.10-r2 freebayes -f ref.fa sample.bam > calls.vcf
 ```
+
+Inspect `calls.vcf` for the VCF header and any reported variants.
 
 ## Usage
 
@@ -146,7 +140,67 @@ help for the complete option list:
 taf-freebayes freebayes --help
 ```
 
-## Package
+### TAFFISH help
+
+```sh
+taf-freebayes-v1.3.10-r2 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/freebayes/1.3.10-r2/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Typical inputs are sorted, indexed BAM or CRAM files and a matching reference FASTA. A BAM file list takes one path per line. Variant calls go to standard output in VCF format.
+
+## Technical Details
+
+Release: [v1.3.10-r2](https://github.com/taffish/freebayes/tree/v1.3.10-r2) · [Package manifest](https://github.com/taffish/freebayes/blob/735b484349234d20c65160b6c86b2c12d685f069/taffish.toml) · Image: `ghcr.io/taffish/freebayes:1.3.10-r2`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [freebayes](https://github.com/freebayes/freebayes), a
+haplotype-based Bayesian variant caller for SNPs, indels, MNPs, and complex
+small variants from BAM or CRAM alignments.
+
+This repository packages upstream freebayes 1.3.10 as a TAFFISH tool app. It
+builds the official `v1.3.10` source release in a Debian 12 container image and
+exposes the upstream `freebayes` executable through the versioned
+`taf-freebayes` command.
+
+Release `1.3.10-r2` is a help-only TAFFISH update. It keeps the upstream
+software, Dockerfile, runtime dependencies, smoke tests, and command behavior
+unchanged from `1.3.10-r1`, and refreshes the terminal
+`taf-freebayes --help` text.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install freebayes
+```
+
+Install the exact release:
+
+```sh
+taf install freebayes 1.3.10-r2
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: freebayes
@@ -156,7 +210,10 @@ kind: tool
 image: ghcr.io/taffish/freebayes:1.3.10-r2
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, downloads the upstream `v1.3.10` source archive from GitHub,
@@ -238,10 +295,22 @@ Each smoke command is self-contained because the public index runs every
 `[smoke].test` entry in a fresh temporary container. No smoke entry depends on
 files created by an earlier entry.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
 
 - Source: <https://github.com/freebayes/freebayes>
 - Release: <https://github.com/freebayes/freebayes/releases/tag/v1.3.10>
 - Upstream license: MIT
 - Citation: Garrison and Marth 2012
 - DOI: `10.48550/arXiv.1207.3907`
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
