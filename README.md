@@ -8,6 +8,17 @@ freebayes identifies SNPs, indels and other small variants in BAM or CRAM alignm
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**FreeBayes 1.3.10** includes the caller and supporting utilities. Select each program by name after the TAFFISH launcher.
+
+- **Variant calling and alignment** include `freebayes`, `freebayes-parallel`, `bamleftalign` and `samtools`.
+- **Region generation** uses `fasta_generate_regions.py` or `coverage_to_regions.py`.
+- **VCF processing and indexing** include `vcffirstheader`, `vcfstreamsort`, `vcfuniq`, `vcffilter`, `vcfallelicprimitives`, `bgzip` and `tabix`.
+- **Supplementary scripts** include `bgziptabix`, `generate_freebayes_region_scripts.sh` and `sam_add_rg.pl`. GNU `parallel` is also installed.
+
+The image retains `split_ref_by_bai_datasize.py` under `/opt/freebayes/share/freebayes/scripts` for reference. It is outside `PATH` and cannot run as shipped because NumPy and SciPy are missing.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
