@@ -8,7 +8,7 @@ freebayes is developed by the [freebayes project](https://github.com/freebayes/f
 
 **TAFFISH Tool** · `freebayes` · `1.3.10-r2`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/freebayes/1.3.10-r2/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/freebayes/1.3.10-r2/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/freebayes) and [GHCR](https://github.com/taffish/freebayes/pkgs/container/freebayes).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
